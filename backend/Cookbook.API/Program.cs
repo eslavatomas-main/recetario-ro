@@ -1,4 +1,5 @@
 using Cookbook.API.Data;
+using Cookbook.API.Endpoints;
 using Cookbook.API.Services;
 using Microsoft.EntityFrameworkCore;
 
@@ -12,6 +13,6 @@ builder.Services.AddDbContext<RecipeDbContext>(options =>
 
 var app = builder.Build();
 
-app.MapGet("/", () => "Hello World!");
+app.MapRecipeEndpoints();
 
 app.Run();
